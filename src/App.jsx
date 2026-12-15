@@ -693,9 +693,11 @@ export default function App() {
             {OFFICES.map((office) => (
               <address key={office.name} className="not-italic pt-6 md:pt-0">
                 <h2 className="text-base font-bold mb-4">{office.name}</h2>
-                <p className="text-slate-400 leading-relaxed">
-                  {office.lines[0]}<br />{office.lines[1]}
-                </p>
+                <div className="space-y-3 text-slate-400 leading-relaxed">
+                  {office.addresses.map((addr) => (
+                    <p key={addr.lines[0]}>{addr.lines[0]}<br />{addr.lines[1]}</p>
+                  ))}
+                </div>
               </address>
             ))}
           </div>

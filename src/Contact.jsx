@@ -78,18 +78,24 @@ export default function Contact({ onNavigate }) {
                     <InfoCard icon={<MapPin className="w-5 h-5" />} title="Address">
                         <div className="space-y-3">
                             {OFFICES.map((office) => (
-                                <a
-                                    key={office.name}
-                                    href={office.mapsUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="block hover:text-orange-600 transition-colors"
-                                >
+                                <div key={office.name}>
                                     <span className="block font-semibold text-gray-900">{office.name}</span>
-                                    {office.lines.map((line) => (
-                                        <span key={line} className="block">{line}</span>
-                                    ))}
-                                </a>
+                                    <div className="space-y-2">
+                                        {office.addresses.map((addr) => (
+                                            <a
+                                                key={addr.lines[0]}
+                                                href={addr.mapsUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="block hover:text-orange-600 transition-colors"
+                                            >
+                                                {addr.lines.map((line) => (
+                                                    <span key={line} className="block">{line}</span>
+                                                ))}
+                                            </a>
+                                        ))}
+                                    </div>
+                                </div>
                             ))}
                         </div>
                     </InfoCard>
